@@ -2,6 +2,7 @@ import express from 'express'; // Importa o framework Express
 import dotenv from 'dotenv'; // Importa dotenv para carregar variáveis de ambiente
 import sequelize from './data/db.js'; // Importa a instância do Sequelize para conexão com BD
 import petRoutes from './routes/pets.js'; // Importa as rotas dos pets
+import authRoutes from './routes/auth.js'; // Importa as rotas de autenticação
 import { swaggerUi, swaggerSpec } from './swagger.js'; // Importa configurações do Swagger
 
 dotenv.config(); // Carrega variáveis de ambiente do arquivo .env
@@ -10,7 +11,8 @@ const app = express(); // Cria uma instância da aplicação Express
 app.use(express.json()); // Middleware para parsear JSON no body das requisições
 
 // Rotas
-app.use('/pets', petRoutes); // Define que rotas de pets ficam no caminho /pets
+app.use('/auth', authRoutes); // Define que rotas de autenticação ficam no caminho /auth (público)
+app.use('/pets', petRoutes); // Define que rotas de pets ficam no caminho /pets (protegido)
 
 // Swagger
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)); // Configura Swagger UI no caminho /api-docs

@@ -1,5 +1,6 @@
 import express from 'express';
 import Pet from '../data/models/Pet.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -39,6 +40,8 @@ const router = express.Router();
  *     summary: Lista todos os pets
  *     tags: [Pets]
  *     description: Retorna uma lista com todos os pets cadastrados
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Lista de pets retornada com sucesso
@@ -55,7 +58,7 @@ const router = express.Router();
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/', async (req, res, next) => {
+router.get('/', authenticateToken, async (req, res, next) => {
   try {
     const pets = await Pet.findAll();
     res.json(pets);
@@ -71,6 +74,8 @@ router.get('/', async (req, res, next) => {
  *     summary: Busca um pet pelo ID
  *     tags: [Pets]
  *     description: Retorna um pet especifico baseado no ID fornecido
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -98,7 +103,7 @@ router.get('/', async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/:id', async (req, res, next) => {
+router.get('/:id', authenticateToken, async (req, res, next) => {
   try {
     const pet = await Pet.findByPk(req.params.id);
     if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
@@ -115,6 +120,8 @@ router.get('/:id', async (req, res, next) => {
  *     summary: Cria um novo pet
  *     tags: [Pets]
  *     description: Cadastra um novo pet no sistema
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -153,7 +160,7 @@ router.get('/:id', async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.post('/', async (req, res, next) => {
+router.post('/', authenticateToken, async (req, res, next) => {
   try {
     const { name, type, age } = req.body;
     if (!name) return res.status(400).json({ error: 'Nome é obrigatório' });
@@ -171,6 +178,8 @@ router.post('/', async (req, res, next) => {
  *     summary: Atualiza um pet existente
  *     tags: [Pets]
  *     description: Atualiza os dados de um pet especifico
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -214,7 +223,7 @@ router.post('/', async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.put('/:id', async (req, res, next) => {
+router.put('/:id', authenticateToken, async (req, res, next) => {
   try {
     const pet = await Pet.findByPk(req.params.id);
     if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
@@ -233,6 +242,8 @@ router.put('/:id', async (req, res, next) => {
  *     summary: Remove um pet
  *     tags: [Pets]
  *     description: Remove um pet especifico do sistema
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -256,7 +267,7 @@ router.put('/:id', async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.delete('/:id', async (req, res, next) => {
+router.delete('/:id', authenticateToken, async (req, res, next) => {
   try {
     const pet = await Pet.findByPk(req.params.id);
     if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
