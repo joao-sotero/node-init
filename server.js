@@ -1,6 +1,5 @@
 import express from 'express'; // Importa o framework Express
 import dotenv from 'dotenv'; // Importa dotenv para carregar variáveis de ambiente
-import sequelize from './data/db.js'; // Importa a instância do Sequelize para conexão com BD
 import petRoutes from './routes/pets.js'; // Importa as rotas dos pets
 import { swaggerUi, swaggerSpec } from './swagger.js'; // Importa configurações do Swagger
 
@@ -23,7 +22,6 @@ app.use((err, req, res, next) => { // Middleware global para capturar erros
 
 // Iniciar servidor e sincronizar DB
 const PORT = process.env.PORT || 3000; // Define porta do servidor (env ou 3000)
-await sequelize.sync(); // Sincroniza modelos com o banco de dados
 app.listen(PORT, () => { // Inicia o servidor na porta especificada
   console.log(`Servidor rodando em http://localhost:${PORT}`); // Log de confirmação do servidor
   console.log(`Swagger docs em http://localhost:${PORT}/api-docs`); // Log do endereço da documentação

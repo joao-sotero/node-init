@@ -1,5 +1,5 @@
 import express from 'express';
-import Pet from '../data/models/Pet.js';
+import PetRepository from '../data/PetRepository.js';
 
 const router = express.Router();
 
@@ -57,7 +57,7 @@ const router = express.Router();
  */
 router.get('/', async (req, res, next) => {
   try {
-    const pets = await Pet.findAll();
+    const pets = await PetRepository.findAll();
     res.json(pets);
   } catch (err) {
     next(err);
@@ -100,7 +100,7 @@ router.get('/', async (req, res, next) => {
  */
 router.get('/:id', async (req, res, next) => {
   try {
-    const pet = await Pet.findByPk(req.params.id);
+    const pet = await PetRepository.findById(req.params.id);
     if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
     res.json(pet);
   } catch (err) {
@@ -157,7 +157,7 @@ router.post('/', async (req, res, next) => {
   try {
     const { name, type, age } = req.body;
     if (!name) return res.status(400).json({ error: 'Nome é obrigatório' });
-    const newPet = await Pet.create({ name, type, age });
+    const newPet = await PetRepository.create({ name, type, age });
     res.status(201).json(newPet);
   } catch (err) {
     next(err);
@@ -216,11 +216,10 @@ router.post('/', async (req, res, next) => {
  */
 router.put('/:id', async (req, res, next) => {
   try {
-    const pet = await Pet.findByPk(req.params.id);
-    if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
     const { name, type, age } = req.body;
-    await pet.update({ name, type, age });
-    res.json(pet);
+    const updatedPet = await PetRepository.update(req.params.id, { name, type, age });
+    if (!updatedPet) return res.status(404).json({ error: 'Pet não encontrado' });
+    res.json(updatedPet);
   } catch (err) {
     next(err);
   }
@@ -258,9 +257,8 @@ router.put('/:id', async (req, res, next) => {
  */
 router.delete('/:id', async (req, res, next) => {
   try {
-    const pet = await Pet.findByPk(req.params.id);
-    if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
-    await pet.destroy();
+    const deletedPet = await PetRepository.delete(req.params.id);
+    if (!deletedPet) return res.status(404).json({ error: 'Pet não encontrado' });
     res.status(204).send();
   } catch (err) {
     next(err);

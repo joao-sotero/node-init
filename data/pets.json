@@ -1,0 +1,29 @@
+{
+  "pets": [
+    {
+      "id": 1,
+      "name": "Rex",
+      "type": "cao",
+      "age": 3
+    },
+    {
+      "id": 2,
+      "name": "Mimi",
+      "type": "gato",
+      "age": 2
+    },
+    {
+      "id": 3,
+      "name": "pedro",
+      "type": "camaleao",
+      "age": 2
+    },
+    {
+      "id": 4,
+      "name": "pedro",
+      "type": "camaleao",
+      "age": 2
+    }
+  ],
+  "nextId": 5
+}
