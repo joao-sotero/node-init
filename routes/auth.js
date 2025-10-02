@@ -1,10 +1,7 @@
 import express from 'express';
-import jwt from 'jsonwebtoken';
+import authController from '../controllers/authController.js';
 
 const router = express.Router();
-
-// Chave secreta para assinar o JWT (em produção deve estar no .env)
-const JWT_SECRET = process.env.JWT_SECRET || 'sua-chave-secreta-super-segura';
 
 /**
  * @swagger
@@ -50,29 +47,6 @@ const JWT_SECRET = process.env.JWT_SECRET || 'sua-chave-secreta-super-segura';
  *                 error:
  *                   type: string
  */
-router.post('/', async (req, res, next) => {
-  try {
-    // Payload do token (pode incluir informações do usuário se necessário)
-    const payload = {
-      userId: 'anonymous', // Usuário anônimo
-      role: 'user',
-      iat: Math.floor(Date.now() / 1000) // Issued at
-    };
-
-    // Gera o token JWT com expiração de 1 hora
-    const token = jwt.sign(payload, JWT_SECRET, { 
-      expiresIn: '1h',
-      issuer: 'petshop-api'
-    });
-
-    res.json({
-      token,
-      expiresIn: '1h',
-      message: 'Token gerado com sucesso. Use este token no header Authorization: Bearer <token>'
-    });
-  } catch (err) {
-    next(err);
-  }
-});
+router.post('/', authController.generateToken);
 
 export default router;

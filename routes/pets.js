@@ -1,5 +1,5 @@
 import express from 'express';
-import Pet from '../data/models/Pet.js';
+import petController from '../controllers/petController.js';
 import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -29,14 +29,7 @@ const router = express.Router();
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/', authenticateToken, async (req, res, next) => {
-  try {
-    const pets = await Pet.findAll();
-    res.json(pets);
-  } catch (err) {
-    next(err);
-  }
-});
+router.get('/', authenticateToken, petController.getAllPets);
 
 /**
  * @swagger
@@ -74,15 +67,7 @@ router.get('/', authenticateToken, async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/:id', authenticateToken, async (req, res, next) => {
-  try {
-    const pet = await Pet.findByPk(req.params.id);
-    if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
-    res.json(pet);
-  } catch (err) {
-    next(err);
-  }
-});
+router.get('/:id', authenticateToken, petController.getPetById);
 
 /**
  * @swagger
@@ -131,16 +116,7 @@ router.get('/:id', authenticateToken, async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.post('/', authenticateToken, async (req, res, next) => {
-  try {
-    const { name, type, age } = req.body;
-    if (!name) return res.status(400).json({ error: 'Nome é obrigatório' });
-    const newPet = await Pet.create({ name, type, age });
-    res.status(201).json(newPet);
-  } catch (err) {
-    next(err);
-  }
-});
+router.post('/', authenticateToken, petController.createPet);
 
 /**
  * @swagger
@@ -194,17 +170,7 @@ router.post('/', authenticateToken, async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.put('/:id', authenticateToken, async (req, res, next) => {
-  try {
-    const pet = await Pet.findByPk(req.params.id);
-    if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
-    const { name, type, age } = req.body;
-    await pet.update({ name, type, age });
-    res.json(pet);
-  } catch (err) {
-    next(err);
-  }
-});
+router.put('/:id', authenticateToken, petController.updatePet);
 
 /**
  * @swagger
@@ -238,15 +204,6 @@ router.put('/:id', authenticateToken, async (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.delete('/:id', authenticateToken, async (req, res, next) => {
-  try {
-    const pet = await Pet.findByPk(req.params.id);
-    if (!pet) return res.status(404).json({ error: 'Pet não encontrado' });
-    await pet.destroy();
-    res.status(204).send();
-  } catch (err) {
-    next(err);
-  }
-});
+router.delete('/:id', authenticateToken, petController.deletePet);
 
 export default router;
