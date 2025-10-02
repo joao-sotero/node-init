@@ -6,35 +6,6 @@ const router = express.Router();
 
 /**
  * @swagger
- * components:
- *   schemas:
- *     Pet:
- *       type: object
- *       required:
- *         - name
- *       properties:
- *         id:
- *           type: integer
- *           description: ID unico do pet
- *         name:
- *           type: string
- *           description: Nome do pet
- *         type:
- *           type: string
- *           description: Tipo do pet (cao, gato)
- *         age:
- *           type: integer
- *           description: Idade do pet em anos
- *     Error:
- *       type: object
- *       properties:
- *         error:
- *           type: string
- *           description: Mensagem de erro
- */
-
-/**
- * @swagger
  * /pets:
  *   get:
  *     summary: Lista todos os pets
