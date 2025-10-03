@@ -11,6 +11,14 @@ const Pet = sequelize.define('Pet', {
   },
   age: {
     type: DataTypes.INTEGER
+  },
+  tutorId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: {
+      model: 'tutors',
+      key: 'id'
+    }
   }
 }, {
   tableName: 'pets',
